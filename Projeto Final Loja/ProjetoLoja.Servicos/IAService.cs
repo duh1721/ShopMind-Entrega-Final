@@ -66,7 +66,6 @@ namespace ProjetoLoja.Servicos
                                        $"Use este endereço automaticamente. NÃO peça endereço novamente.";
                     }
                 }
-
                 _conversas[usuarioId].Add(new
                 {
                     role = "system",
@@ -84,15 +83,15 @@ namespace ProjetoLoja.Servicos
             _conversas[usuarioId].Add(new
             {
                 role = "user",
-                content = pergunta
+                content = pergunta 
             });
-
+ 
             var requestBody = new
             {
                 model = "llama-3.1-8b-instant",
                 messages = _conversas[usuarioId]
             };
-
+            
             _httpClient.DefaultRequestHeaders.Authorization =
                 new AuthenticationHeaderValue("Bearer", _config["Groq:ApiKey"]);
 
@@ -113,14 +112,15 @@ namespace ProjetoLoja.Servicos
                 .GetProperty("message")
                 .GetProperty("content")
                 .GetString() ?? "";
-
+            
+            
             _conversas[usuarioId].Add(new
             {
-                role = "assistant",
-                content = resposta
+                role = "assistant", 
+                content = resposta  
             });
 
-            PedidoIA pedidoIA = null;
+            PedidoIA pedidoIA = null;  
 
             try
             {
@@ -136,8 +136,8 @@ namespace ProjetoLoja.Servicos
                         jsonMatch.Value,
                         new JsonSerializerOptions
                         {
-                            PropertyNameCaseInsensitive = true,
-                            NumberHandling = JsonNumberHandling.AllowReadingFromString
+                            PropertyNameCaseInsensitive = true, 
+                            NumberHandling = JsonNumberHandling.AllowReadingFromString 
                         }
                     );
                 }
@@ -147,8 +147,9 @@ namespace ProjetoLoja.Servicos
                 return $"Erro ao interpretar resposta da IA: {ex.Message}";
             }
 
+
             if (pedidoIA?.Acao != null &&
-                (pedidoIA.Acao.ToLower() == "criar_pedido" || pedidoIA.Acao.ToLower() == "concluir_pedido"))
+                (pedidoIA.Acao.ToLower() == "criar_pedido" || pedidoIA.Acao.ToLower() == "concluir_pedido")) 
             {
                 return await CriarPedidoIA(pedidoIA, usuarioId);
             }
@@ -191,7 +192,6 @@ namespace ProjetoLoja.Servicos
                     Estado = acao.Estado ?? "Não informado",
                     ClienteId = cliente.Id
                 };
-
                 await _enderecoRepositorio.Salvar(endereco);
                 endereco = await _enderecoRepositorio.ObterEnderecoPorId(endereco.Id);
             }
@@ -216,7 +216,6 @@ namespace ProjetoLoja.Servicos
             try
             {
                 var pedidoId = await _pedidoAplicacao.AdicionarPedido(pedido);
-
                 produto.Quantidade -= acao.Quantidade;
                 await _produtoRepo.AtualizarProduto(produto);
 

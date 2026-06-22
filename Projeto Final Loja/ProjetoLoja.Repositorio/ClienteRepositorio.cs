@@ -25,7 +25,7 @@ namespace ProjetoLoja.Repositorio
 
         public async Task ExcluirCliente(int id)
         {
-            var cliente = (await ObterClientePorId(id));
+            var cliente = await ObterClientePorId(id);
             if (cliente != null)
             {
                 _contexto.Clientes.Remove(cliente);

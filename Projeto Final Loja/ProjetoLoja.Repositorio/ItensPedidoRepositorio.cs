@@ -25,7 +25,7 @@ namespace ProjetoLoja.Repositorio
 
         public async Task ExcluirItensPedido(int id)
         {
-            var itensPedido = (await ObterItensPedidoPorId(id));
+            var itensPedido = await ObterItensPedidoPorId(id);
             if (itensPedido != null)
             {
                 _contexto.ItensPedido.Remove(itensPedido);

@@ -20,7 +20,7 @@ namespace ProjetoLoja.API.Controller
             _enderecoAplicacao = enderecoAplicacao;
         }
 
-        [HttpGet]
+        [HttpGet] 
         [Route("ObterEnderecos")]
         public async Task<ActionResult<IEnumerable<Endereco>>> ObterTodosEnderecos()
         {

@@ -35,6 +35,8 @@ builder.Services.AddScoped<ILoginCliente, LoginAplicacao>();
 
 builder.Services.AddHttpClient<IIAService, IAService>();
 
+builder.Services.AddScoped<FunctionsSQL>();
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -94,6 +96,7 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var app = builder.Build();
+
 
 if (app.Environment.IsDevelopment())
 {

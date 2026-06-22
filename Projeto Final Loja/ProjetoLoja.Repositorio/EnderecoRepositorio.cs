@@ -25,7 +25,7 @@ namespace ProjetoLoja.Repositorio
 
         public async Task ExcluirEndereco(int id)
         {
-            var endereco = (await ObterEnderecoPorId(id));
+            var endereco = await ObterEnderecoPorId(id);
             if (endereco != null)
             {
                 _contexto.Enderecos.Remove(endereco);

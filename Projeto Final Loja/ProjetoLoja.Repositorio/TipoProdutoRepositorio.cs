@@ -25,7 +25,7 @@ namespace ProjetoLoja.Repositorio
 
         public async Task ExcluirTipoProduto(int id)
         {
-            var tipoProduto = (await ObterTipoProdutoPorId(id));
+            var tipoProduto = await ObterTipoProdutoPorId(id);
             if (tipoProduto != null)
             {
                 _contexto.TiposProduto.Remove(tipoProduto);
